@@ -21,7 +21,6 @@ const plugins = [
         '@babel/preset-env',
         {
           targets: 'chrome 67',
-          corejs: '3.21.1',
         },
       ],
       '@babel/preset-typescript',

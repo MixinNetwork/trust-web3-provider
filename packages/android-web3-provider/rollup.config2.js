@@ -14,7 +14,6 @@ const plugins = [
         {
           targets: 'chrome 67',
           useBuiltIns: false,
-          corejs: '3.21.1',
         },
       ],
     ],
