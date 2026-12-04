@@ -72,11 +72,10 @@ Generating a new chain provider....
       console.log(`Added '${chainName}' to scripts/packages.ts ✓`);
     }
 
-    // Add the new package as a dependency to iOS and Android providers
+    // Add the new package as a dependency to the Android provider, which builds the bundle for both platforms
     const packageName = `@trustwallet/web3-provider-${chainName}`;
     const platformPackages = [
       'android-web3-provider',
-      'ios-web3-provider'
     ];
 
     for (const platformPkg of platformPackages) {

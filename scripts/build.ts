@@ -7,7 +7,9 @@ const subpackagesDir = path.resolve(__dirname, '../packages');
 const directories = fs
   .readdirSync(subpackagesDir, { withFileTypes: true })
   .filter((dirent) => dirent.isDirectory())
-  .map((dirent) => dirent.name);
+  .map((dirent) => dirent.name)
+  // ios-web3-provider has no build: android-web3-provider emits its bundle
+  .filter((name) => name !== 'ios-web3-provider');
 
 directories.sort((a, b) => {
   const aHasWeb3Provider = a.includes('web3-provider');

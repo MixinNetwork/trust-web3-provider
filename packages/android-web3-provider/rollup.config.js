@@ -20,7 +20,7 @@ const plugins = [
       [
         '@babel/preset-env',
         {
-          targets: 'chrome 67',
+          targets: { chrome: '67', ios: '15' },
         },
       ],
       '@babel/preset-typescript',
