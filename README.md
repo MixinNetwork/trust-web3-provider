@@ -41,8 +41,9 @@ enabling Mixin Messenger to connect with decentralized applications.
 
 The iOS and Android bundles expose their factories through
 `window.mixinwallet`. Embedded dApp browsers use the `_mw_` native message
-handler, and the generated provider bundles are named `mixin-min.js` on iOS
-and `mixin_min.js` on Android.
+handler. Both platforms ship the same bundle, built by
+`packages/android-web3-provider` and written as `mixin-min.js` for iOS and
+`mixin_min.js` for Android.
 
 # Useful links
 

@@ -4,6 +4,13 @@ import terser from '@rollup/plugin-terser';
 
 const input = './dist/index.js';
 
+// Android and iOS ship the same bundle.
+const outputFiles = [
+  '../../android/lib/src/main/res/raw/mixin_min.js',
+  '../ios-web3-provider/swift/mixin-min.js',
+  '../../dist/mixin-min.js',
+];
+
 const plugins = [
   babel({
     babelHelpers: 'bundled',
@@ -12,9 +19,8 @@ const plugins = [
       [
         '@babel/preset-env',
         {
-          targets: 'chrome 67',
+          targets: { chrome: '67', ios: '15' },
           useBuiltIns: false,
-          corejs: '3.21.1',
         },
       ],
     ],
@@ -28,13 +34,13 @@ function createConfig(packageName) {
     {
       input,
       plugins,
-      output: {
-        file: '../../android/lib/src/main/res/raw/mixin_min.js',
+      output: outputFiles.map((file) => ({
+        file,
         format: 'umd',
         name: packageName,
         sourcemap: false,
         extend: true,
-      },
+      })),
     },
   ];
 }

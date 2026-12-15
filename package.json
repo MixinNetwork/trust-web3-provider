@@ -39,5 +39,12 @@
   "dependencies": {
     "semantic-release-export-data": "1.1.0",
     "semantic-release": "24.2.0"
+  },
+  "overrides": {
+    "axios": "1.21.1",
+    "base-x": "3.0.11",
+    "protobufjs": "6.11.6",
+    "sha.js": "2.4.12",
+    "validator": "13.15.35"
   }
 }
